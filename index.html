@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Μελέτη</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3a6782">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Μελέτη">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#16181b);--ink:light-dark(#26282c,#dcdad5);--mut:light-dark(#62656b,#9a9da3);--line:light-dark(#e1dfd8,#2d3135);--acc:light-dark(#3a6782,#89adc4);--acci:light-dark(#fff,#0f1215);--bad:light-dark(#9d433b,#df938a)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+form{width:min(340px,90vw);display:grid;gap:12px}
+h1{margin:0;font-size:1.5rem;font-weight:600}
+p{margin:0;color:var(--mut)}
+input,button{font:inherit;font-size:16px;min-height:46px;border-radius:10px;padding:0 14px}
+input{border:1px solid var(--line);background:transparent;color:var(--ink)}
+button{border:0;background:var(--acc);color:var(--acci);font-weight:600;cursor:pointer}
+button:disabled{opacity:.6}
+#err{color:var(--bad);min-height:1.5em}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<form id="f" hidden>
+<h1>Μελέτη</h1>
+<p>Γράψε τον κωδικό για να ανοίξει.</p>
+<input id="pw" type="password" autocomplete="current-password" aria-label="Κωδικός" required>
+<button id="go">Άνοιγμα</button>
+<p id="err" role="alert"></p>
+</form>
+<script>
+{
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+const S = 'quiz-key', $ = id => document.getElementById(id), b64 = u => btoa(String.fromCharCode(...u)), unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const payload = fetch('payload.bin').then(r => { if (!r.ok) throw new Error('payload ' + r.status); return r.arrayBuffer(); }).then(b => new Uint8Array(b));
+
+async function open(key, data) {
+  const html = new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: data.slice(16, 28)}, key, data.slice(28)));
+  document.open(); document.write(html); document.close();
+}
+
+async function boot() {
+  const data = await payload, saved = localStorage.getItem(S);
+  if (saved) {
+    try { return await open(await crypto.subtle.importKey('raw', unb64(saved), 'AES-GCM', false, ['decrypt']), data); }
+    catch (e) { localStorage.removeItem(S); } // stale key after a password change
+  }
+  $('f').hidden = false; $('pw').focus();
+  $('f').onsubmit = async e => {
+    e.preventDefault(); $('go').disabled = true; $('err').textContent = '';
+    try {
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode($('pw').value), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: data.slice(0, 16), iterations: 600000, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, true, ['decrypt']);
+      const raw = new Uint8Array(await crypto.subtle.exportKey('raw', key));
+      await open(key, data);
+      try { localStorage.setItem(S, b64(raw)); } catch (e) {}
+    } catch (e) { $('err').textContent = 'Λάθος κωδικός.'; $('go').disabled = false; }
+  };
+}
+boot().catch(e => { document.body.textContent = 'Δεν φορτώθηκε: ' + e.message; });
+}
+</script>
+</body>
+</html>
