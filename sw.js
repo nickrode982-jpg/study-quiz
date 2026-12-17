@@ -1,5 +1,5 @@
 // Bump VERSION when you change files, so phones drop the old cache.
-const VERSION = 'v3';
+const VERSION = 'v4';
 const SHELL = ['./', 'index.html', 'payload.bin', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
 
 self.addEventListener('install', e => {
