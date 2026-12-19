@@ -118,7 +118,7 @@ const cells = (ctx, tr, w) => {
 widget = {
   layout: 2,
   initialState: { q: null },
-  refreshMinutes: 5, // asked for 30 s; 5 min is the least iOS allows
+  refreshMinutes: 30, // asked for every 30 minutes, to save battery
   async load(ctx) {
     const r = await fetch(API);
     if (!r.ok) throw new Error("HTTP " + r.status + " for NBIS quote: " + (await r.text()).slice(0, 200));
