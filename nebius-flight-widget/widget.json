@@ -1,0 +1,34 @@
+{
+ "skill": "070e2f67.8eec5e18",
+ "harness": "1.1",
+ "name": "Nebius and Flight",
+ "prompt": "Show me Nebius stock, refreshed every 30 minutes to save battery, don't make it too big on the screen, a countdown to my flight on the 24th, and a reminder that I need to be ready on the 23rd.",
+ "look": {
+  "level": 3,
+  "style": "Departures board",
+  "idea": "Where Nebius trades now, and days to the flight",
+  "hero": "NBIS price under its name, with the day's move",
+  "archetype": "number",
+  "palette": "near-black board, an amber departure sign, mint for up, salmon for down",
+  "type": "default"
+ },
+ "hosts": [
+  "query1.finance.yahoo.com"
+ ],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "asked",
+   "words": "every 30 minutes",
+   "minutes": 30
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}

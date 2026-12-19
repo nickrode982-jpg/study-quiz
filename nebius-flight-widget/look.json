@@ -1,0 +1,59 @@
+{
+  "level": 3,
+  "use": "personal",
+  "core": "Nebius (NBIS) price and today's change; countdown to the flight on Dec 24; reminder to be ready on Dec 23; refresh",
+  "asked": "not too big on the screen (compact)",
+  "theme": false,
+  "build": "coins",
+  "things": ["ticker tape", "price line chart", "boarding pass", "departures board", "calendar day tiles", "luggage tag"],
+  "ideas": [
+    {
+      "name": "Day tiles to takeoff",
+      "body": "white ground; price in ink over a thin blue intraday line; a strip of small day tiles from today to Dec 24, the 23rd tile marked with a bag, the 24th filled blue with a plane",
+      "holds": "big number = NBIS price, colored words = day change, tiles = days left, bag tile = be-ready day, plane tile = flight day",
+      "detail": "no logo, no volume, no axis labels, no seat or gate",
+      "own": false,
+      "ground": "#FFFFFF, #1F2430, #2F6FEB, #E9ECF2; dark #15181E",
+      "type": "default",
+      "rows": "no rows: hero number, then the tile strip",
+      "fit": 5,
+      "calm": false
+    },
+    {
+      "name": "Boarding pass",
+      "body": "pale sky-blue pass with a dashed tear line; the stub holds the stock, the main side the days to the flight in big digits",
+      "holds": "stub = NBIS price and change, big digits = days to Dec 24, small line = ready by Dec 23",
+      "detail": "no barcode, no seat, no airline",
+      "own": false,
+      "ground": "#EAF2FB, #0F2742, #2F6FEB, #C7D9EE; dark #0E1724",
+      "type": "rounded",
+      "rows": "two short lines on each side of the tear line",
+      "fit": 4,
+      "calm": false
+    },
+    {
+      "name": "Departures board",
+      "body": "near-black board, white monospaced digits for the countdown, the price line in green or red by the day's move",
+      "holds": "large digits = days left, top line = NBIS price, its color = change, bottom line = ready Dec 23",
+      "detail": "no flap animation, no gate or flight number",
+      "own": false,
+      "ground": "#121419, #FFFFFF, #34C759, #2A2E37; dark #121419",
+      "type": "default",
+      "rows": "board lines: label left, value right",
+      "fit": 4,
+      "calm": false
+    },
+    {
+      "name": "Plain card",
+      "body": "white card, ink price, gray labels, one blue for the plane icon and the price line",
+      "holds": "price on top, change under it, countdown line, ready line",
+      "detail": "no shapes but the line",
+      "own": false,
+      "ground": "#FFFFFF, #1C1C1E, #8E8E93, #2F6FEB; dark #1C1C1E",
+      "type": "default",
+      "rows": "gray label, ink value",
+      "fit": 4,
+      "calm": true
+    }
+  ]
+}

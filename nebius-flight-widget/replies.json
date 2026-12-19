@@ -1,0 +1,45 @@
+{
+  "https://query1.finance.yahoo.com/v8/finance/chart/NBIS?range=1d&interval=5m": {
+    "chart": {
+      "result": [
+        {
+          "meta": {
+            "currency": "USD",
+            "symbol": "NBIS",
+            "exchangeName": "NMS",
+            "fullExchangeName": "NasdaqGS",
+            "instrumentType": "EQUITY",
+            "regularMarketTime": 1797627600,
+            "gmtoffset": -18000,
+            "timezone": "EST",
+            "exchangeTimezoneName": "America/New_York",
+            "regularMarketPrice": 112.47,
+            "fiftyTwoWeekHigh": 141.1,
+            "fiftyTwoWeekLow": 61.2,
+            "regularMarketDayHigh": 113.92,
+            "regularMarketDayLow": 109.61,
+            "regularMarketVolume": 18234512,
+            "longName": "Nebius Group N.V.",
+            "shortName": "Nebius Group N.V.",
+            "chartPreviousClose": 109.93,
+            "previousClose": 109.93,
+            "scale": 3,
+            "priceHint": 2,
+            "dataGranularity": "5m",
+            "range": "1d"
+          },
+          "timestamp": [1797604200, 1797604500, 1797604800, 1797605100, 1797605400, 1797605700, 1797606000, 1797606300, 1797606600, 1797606900, 1797607200, 1797607500, 1797607800, 1797608100, 1797608400, 1797608700, 1797609000, 1797609300, 1797609600, 1797609900, 1797610200, 1797610500, 1797610800, 1797611100, 1797611400, 1797611700],
+          "indicators": {
+            "quote": [
+              {
+                "close": [109.95, 110.4, 110.12, null, 111.05, 111.6, 111.2, 110.85, 111.4, 112.1, 112.65, 112.3, 111.9, 112.2, 112.8, 113.35, 113.1, 112.6, 112.9, 113.4, 113.8, 113.25, 112.95, 112.7, 112.35, 112.47],
+                "volume": [812300, 402100, 355800, 0, 298400, 287100, 254300, 230900, 221800, 260400, 301200, 244600, 210300, 198700, 233100, 289500, 241200, 219800, 205600, 238900, 276400, 231700, 212300, 226800, 254100, 498200]
+              }
+            ]
+          }
+        }
+      ],
+      "error": null
+    }
+  }
+}
