@@ -1,9 +1,10 @@
 // Bump VERSION when you change files, so phones drop the old cache.
-const VERSION = 'v7';
+const VERSION = 'v8';
 const SHELL = ['./', 'index.html', 'payload.bin', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
 
+// 'reload' skips the browser's own cache, which can still hold the previous payload for ten minutes.
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
